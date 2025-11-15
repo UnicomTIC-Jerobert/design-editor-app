@@ -65,7 +65,7 @@ const CanvasArea = () => {
                                 return (
                                     <Text
                                         key={element.id}
-                                        id={element.id} // Important for finding the node
+                                        id={element.id}
                                         {...element}
                                         draggable
                                         onClick={() => dispatch(selectElement(element.id))}
@@ -75,6 +75,30 @@ const CanvasArea = () => {
                                                 updateElement({
                                                     id: element.id,
                                                     changes: { x: e.target.x(), y: e.target.y() },
+                                                })
+                                            );
+                                        }}
+
+                                        onTransformEnd={(e) => {
+                                            const node = e.target;
+                                            const scaleX = node.scaleX();
+                                            const scaleY = node.scaleY();
+
+                                            // Reset scale to 1 to avoid compounding transformations
+                                            node.scaleX(1);
+                                            node.scaleY(1);
+
+                                            dispatch(
+                                                updateElement({
+                                                    id: element.id,
+                                                    changes: {
+                                                        x: node.x(),
+                                                        y: node.y(),
+                                                        // Set the new width and height based on the scale
+                                                        width: Math.max(5, node.width() * scaleX),
+                                                        height: Math.max(node.height() * scaleY),
+                                                        rotation: node.rotation(),
+                                                    },
                                                 })
                                             );
                                         }}

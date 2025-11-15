@@ -2,6 +2,7 @@ import LeftToolbar from './LeftToolbar';
 import TopHeader from './TopHeader';
 import PropertiesPanel from './PropertiesPanel';
 import CanvasArea from '../canvas/CanvasArea';
+import ContextualToolbar from './ContextualToolbar';
 
 const EditorLayout = () => {
   return (
@@ -9,8 +10,8 @@ const EditorLayout = () => {
       <TopHeader />
       <div className="flex flex-1 overflow-hidden">
         <LeftToolbar />
-        <main className="flex-1 bg-gray-200 p-8 overflow-auto">
-          {/* Canvas will go here */}
+        <main className="flex-1 bg-gray-200 p-8 overflow-auto relative">
+          <ContextualToolbar />
           <CanvasArea />
         </main>
         <PropertiesPanel />

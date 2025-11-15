@@ -7,8 +7,8 @@ interface BaseElement {
     id: string;
     x: number;
     y: number;
-    width: number;
-    height: number;
+    width?: number;
+    height?: number;
     rotation: number;
 }
 
@@ -19,6 +19,8 @@ export interface TextElement extends BaseElement {
     fontSize: number;
     fontFamily: string;
     fill: string;
+    width?: number;
+    height?: number;
 }
 
 
