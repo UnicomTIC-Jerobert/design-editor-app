@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { Stage, Layer, Text, Transformer } from 'react-konva';
 import Konva from 'konva';
@@ -8,7 +8,7 @@ import {
     selectElement,
     updateElement,
 } from '../editorSlice';
-import type { CanvasElement } from '../editorSlice';
+
 
 const A4_WIDTH = 595;
 const A4_HEIGHT = 842;
