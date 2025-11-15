@@ -21,8 +21,7 @@ export interface TextElement extends BaseElement {
     fill: string;
 }
 
-// Create a discriminated union for all possible element types
-// We'll add more here later, like ImageElement, ShapeElement, etc.
+
 export type CanvasElement = TextElement;
 
 interface EditorState {
@@ -45,14 +44,35 @@ const editorSlice = createSlice({
                 id: nanoid(), // Generate a unique ID
                 ...action.payload,
             };
-            state.elements.push(newElement as CanvasElement); // Type assertion needed here
+            state.elements.push(newElement as CanvasElement);
+            // Automatically select the new element
+            state.selectedElementId = newElement.id;
+        },
+        // Action to set the selected element
+        selectElement: (state, action: PayloadAction<string | null>) => {
+            state.selectedElementId = action.payload;
+        },
+        // Action to update an element's properties
+        updateElement: (
+            state,
+            action: PayloadAction<{ id: string; changes: Partial<CanvasElement> }>
+        ) => {
+            const { id, changes } = action.payload;
+            const element = state.elements.find((el) => el.id === id);
+            if (element) {
+                // Apply the changes to the element
+                Object.assign(element, changes);
+            }
         },
     },
 });
 
-export const { addElement } = editorSlice.actions;
+export const { addElement, selectElement, updateElement } = editorSlice.actions;
 
 // Selector to get all elements from the state
 export const selectElements = (state: RootState) => state.editor.elements;
+
+// New selector for the selected element ID
+export const selectSelectedElementId = (state: RootState) => state.editor.selectedElementId;
 
 export default editorSlice.reducer;
