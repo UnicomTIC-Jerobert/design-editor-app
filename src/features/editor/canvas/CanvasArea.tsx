@@ -65,12 +65,21 @@ const CanvasArea = () => {
                 >
                     <Layer>
                         {elements.map((element) => {
+
+
                             if (element.type === 'text') {
+
+                                // Determine what text to display on the canvas
+                                const displayText = element.isPlaceholder
+                                    ? `{{${element.placeholderKey}}}` // e.g., "{{user_name}}"
+                                    : element.text;
+
                                 return (
                                     <Text
                                         key={element.id}
                                         id={element.id}
                                         {...element}
+                                        text={displayText}
                                         draggable={!element.isLocked} // Draggable only if not locked
                                         visible={element.isVisible}   // Use the isVisible prop
                                         onClick={(e) => {

@@ -21,6 +21,8 @@ export interface TextElement extends BaseElement {
     fontSize: number;
     fontFamily: string;
     fill: string;
+    isPlaceholder: boolean; // Is this element a placeholder?
+    placeholderKey: string; // The key for the placeholder, e.g., "user_name"
 }
 
 
@@ -41,15 +43,16 @@ const editorSlice = createSlice({
     initialState,
     reducers: {
         // This reducer adds a new element to the canvas
-        addElement: (state, action: PayloadAction<Omit<CanvasElement, 'id' | 'isVisible' | 'isLocked'>>) => {
-            const newElement = {
+        addElement: (state, action: PayloadAction<Omit<TextElement, 'id' | 'isVisible' | 'isLocked' | 'isPlaceholder' | 'placeholderKey'>>) => {
+            const newElement: TextElement = {
                 id: nanoid(),
-                isVisible: true, // Default to visible
-                isLocked: false,  // Default to unlocked
-                ...action.payload,
+                isVisible: true,
+                isLocked: false,
+                isPlaceholder: false, // Default to static content
+                placeholderKey: 'placeholder_key', // Default key
+                ...(action.payload as TextElement),
             };
-            // Add the new element to the end of the array (top layer)
-            state.elements.push(newElement as CanvasElement);
+            state.elements.push(newElement);
             state.selectedElementId = newElement.id;
         },
         // Action to set the selected element

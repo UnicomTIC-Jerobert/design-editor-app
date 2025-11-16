@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import LayersPanel from './LayersPanel';
+import PropertiesTab from './PropertiesTab';
 
 type ActiveTab = 'properties' | 'layers';
 
 const PropertiesPanel = () => {
-    const [activeTab, setActiveTab] = useState<ActiveTab>('layers');
+    const [activeTab, setActiveTab] = useState<ActiveTab>('properties'); // Default to properties now
 
     return (
         <aside className="w-72 bg-white border-l border-gray-300 flex flex-col">
@@ -24,10 +25,8 @@ const PropertiesPanel = () => {
                     Layers
                 </button>
             </div>
-            <div className="flex-1 overflow-hidden">
-                {activeTab === 'properties' && (
-                    <div className="p-4">Properties content will go here...</div>
-                )}
+            <div className="flex-1 overflow-y-auto">
+                {activeTab === 'properties' && <PropertiesTab />}
                 {activeTab === 'layers' && <LayersPanel />}
             </div>
         </aside>
