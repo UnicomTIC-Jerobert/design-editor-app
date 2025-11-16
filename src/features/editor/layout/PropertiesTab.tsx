@@ -82,6 +82,52 @@ const PropertiesTab = () => {
         );
     }
 
+    if (selectedElement.type === 'shape') {
+        const shapeElement = selectedElement as ShapeElement;
+        return (
+            <div className="p-4 space-y-4">
+                <h3 className="text-lg font-semibold border-b pb-2">Shape Properties</h3>
+
+                {/* Fill Color */}
+                <div className="flex justify-between items-center">
+                    <label htmlFor="fillColor" className="text-sm font-medium text-gray-700">Fill</label>
+                    <input
+                        type="color"
+                        id="fillColor"
+                        value={shapeElement.fill}
+                        onChange={(e) => handleUpdate({ fill: e.target.value })}
+                        className="h-8 w-12 p-0 border-none rounded-md cursor-pointer"
+                    />
+                </div>
+
+                {/* Stroke Color */}
+                <div className="flex justify-between items-center">
+                    <label htmlFor="strokeColor" className="text-sm font-medium text-gray-700">Stroke</label>
+                    <input
+                        type="color"
+                        id="strokeColor"
+                        value={shapeElement.stroke}
+                        onChange={(e) => handleUpdate({ stroke: e.target.value })}
+                        className="h-8 w-12 p-0 border-none rounded-md cursor-pointer"
+                    />
+                </div>
+
+                {/* Stroke Width */}
+                <div>
+                    <label htmlFor="strokeWidth" className="block text-sm font-medium text-gray-700">Stroke Width</label>
+                    <input
+                        type="number"
+                        id="strokeWidth"
+                        min="0"
+                        value={shapeElement.strokeWidth}
+                        onChange={(e) => handleUpdate({ strokeWidth: parseInt(e.target.value, 10) || 0 })}
+                        className="mt-1 block w-full rounded-md border-gray-300 shadow-sm sm:text-sm"
+                    />
+                </div>
+            </div>
+        );
+    }
+
     return <div className="p-4">Properties for this element type are not yet implemented.</div>;
 };
 

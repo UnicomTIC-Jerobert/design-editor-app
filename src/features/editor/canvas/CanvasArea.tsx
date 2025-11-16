@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
-import { Stage, Layer, Text, Transformer } from 'react-konva';
+import { Stage, Layer, Text, Transformer, Rect } from 'react-konva';
 import Konva from 'konva';
 import {
     selectElements,
@@ -125,6 +125,26 @@ const CanvasArea = () => {
                                     />
                                 );
                             }
+
+                            if (element.type === 'shape' && element.shapeType === 'rect') {
+                                return (
+                                    <Rect
+                                        key={element.id}
+                                        id={element.id}
+                                        {...element}
+                                        draggable={!element.isLocked}
+                                        visible={element.isVisible}
+                                        onClick={(e) => {
+                                            if (!element.isLocked) dispatch(selectElement(element.id));
+                                            e.cancelBubble = true;
+                                        }}
+                                        onTap={() => { if (!element.isLocked) dispatch(selectElement(element.id)) }}
+                                        onDragEnd={(e) => { /* ... (same as Text) */ }}
+                                        onTransformEnd={(e) => { /* ... (same as Text) */ }}
+                                    />
+                                );
+                            }
+
                             return null;
                         })}
                         {/* The Transformer is rendered here, but attached via the effect */}

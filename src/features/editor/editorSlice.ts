@@ -25,8 +25,16 @@ export interface TextElement extends BaseElement {
     placeholderKey: string; // The key for the placeholder, e.g., "user_name"
 }
 
+export interface ShapeElement extends BaseElement {
+    type: 'shape';
+    shapeType: 'rect'; // We'll start with just rectangles
+    fill: string;
+    stroke: string;
+    strokeWidth: number;
+}
 
-export type CanvasElement = TextElement;
+
+export type CanvasElement = TextElement | ShapeElement;
 
 interface EditorState {
     elements: CanvasElement[];
@@ -43,16 +51,14 @@ const editorSlice = createSlice({
     initialState,
     reducers: {
         // This reducer adds a new element to the canvas
-        addElement: (state, action: PayloadAction<Omit<TextElement, 'id' | 'isVisible' | 'isLocked' | 'isPlaceholder' | 'placeholderKey'>>) => {
-            const newElement: TextElement = {
+        addElement: (state, action: PayloadAction<Omit<CanvasElement, 'id' | 'isVisible' | 'isLocked'>>) => {
+            const newElement = {
                 id: nanoid(),
                 isVisible: true,
                 isLocked: false,
-                isPlaceholder: false, // Default to static content
-                placeholderKey: 'placeholder_key', // Default key
-                ...(action.payload as TextElement),
+                ...action.payload,
             };
-            state.elements.push(newElement);
+            state.elements.push(newElement as CanvasElement);
             state.selectedElementId = newElement.id;
         },
         // Action to set the selected element
