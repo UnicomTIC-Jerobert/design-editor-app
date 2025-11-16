@@ -10,6 +10,8 @@ interface BaseElement {
     width?: number;
     height?: number;
     rotation: number;
+    isVisible: boolean;
+    isLocked: boolean;
 }
 
 // Define specific properties for a Text element
@@ -19,8 +21,6 @@ export interface TextElement extends BaseElement {
     fontSize: number;
     fontFamily: string;
     fill: string;
-    width?: number;
-    height?: number;
 }
 
 
@@ -41,13 +41,15 @@ const editorSlice = createSlice({
     initialState,
     reducers: {
         // This reducer adds a new element to the canvas
-        addElement: (state, action: PayloadAction<Omit<CanvasElement, 'id'>>) => {
+        addElement: (state, action: PayloadAction<Omit<CanvasElement, 'id' | 'isVisible' | 'isLocked'>>) => {
             const newElement = {
-                id: nanoid(), // Generate a unique ID
+                id: nanoid(),
+                isVisible: true, // Default to visible
+                isLocked: false,  // Default to unlocked
                 ...action.payload,
             };
+            // Add the new element to the end of the array (top layer)
             state.elements.push(newElement as CanvasElement);
-            // Automatically select the new element
             state.selectedElementId = newElement.id;
         },
         // Action to set the selected element
@@ -66,10 +68,37 @@ const editorSlice = createSlice({
                 Object.assign(element, changes);
             }
         },
+        // New reducer to toggle visibility
+        toggleElementVisibility: (state, action: PayloadAction<string>) => {
+            const element = state.elements.find((el) => el.id === action.payload);
+            if (element) {
+                element.isVisible = !element.isVisible;
+            }
+        },
+        // New reducer to toggle lock state
+        toggleElementLock: (state, action: PayloadAction<string>) => {
+            const element = state.elements.find((el) => el.id === action.payload);
+            if (element) {
+                element.isLocked = !element.isLocked;
+            }
+        },
+        // New reducer to reorder elements
+        reorderElements: (state, action: PayloadAction<{ dragIndex: number; hoverIndex: number }>) => {
+            const { dragIndex, hoverIndex } = action.payload;
+            const [removed] = state.elements.splice(dragIndex, 1);
+            state.elements.splice(hoverIndex, 0, removed);
+        },
     },
 });
 
-export const { addElement, selectElement, updateElement } = editorSlice.actions;
+export const {
+    addElement,
+    selectElement,
+    updateElement,
+    toggleElementVisibility,
+    toggleElementLock,
+    reorderElements
+} = editorSlice.actions;
 
 // Selector to get all elements from the state
 export const selectElements = (state: RootState) => state.editor.elements;

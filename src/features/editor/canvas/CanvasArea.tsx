@@ -27,8 +27,12 @@ const CanvasArea = () => {
         const transformer = transformerRef.current;
         const stage = stageRef.current;
 
+        // Find the currently selected element from the state
+        const selectedElement = elements.find(el => el.id === selectedElementId)
+
         if (transformer && stage) {
-            if (selectedElementId) {
+            // Attach to the selected node ONLY if it exists and is NOT locked
+            if (selectedElementId && selectedElement && !selectedElement.isLocked) {
                 // Find the Konva node corresponding to the selected element
                 const selectedNode = stage.findOne('#' + selectedElementId);
                 if (selectedNode) {
@@ -41,7 +45,7 @@ const CanvasArea = () => {
             }
             transformer.getLayer()?.batchDraw();
         }
-    }, [selectedElementId]); // Rerun this effect when the selection changes
+    }, [selectedElementId, elements]); // Rerun this effect when the selection changes
 
     const handleStageClick = (e: Konva.KonvaEventObject<MouseEvent>) => {
         // Deselect if the click is on the stage itself (not a shape)
@@ -67,9 +71,16 @@ const CanvasArea = () => {
                                         key={element.id}
                                         id={element.id}
                                         {...element}
-                                        draggable
-                                        onClick={() => dispatch(selectElement(element.id))}
-                                        onTap={() => dispatch(selectElement(element.id))}
+                                        draggable={!element.isLocked} // Draggable only if not locked
+                                        visible={element.isVisible}   // Use the isVisible prop
+                                        onClick={(e) => {
+                                            if (!element.isLocked) {
+                                                dispatch(selectElement(element.id));
+                                            }
+                                            e.cancelBubble = true; // Prevent stage click from firing
+                                        }}
+                                        onTap={() => { if (!element.isLocked) dispatch(selectElement(element.id)) }}
+
                                         onDragEnd={(e) => {
                                             dispatch(
                                                 updateElement({
