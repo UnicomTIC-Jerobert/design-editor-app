@@ -128,6 +128,52 @@ const PropertiesTab = () => {
         );
     }
 
+    if (selectedElement.type === 'image') {
+        const imageElement = selectedElement as ImageElement;
+        return (
+            <div className="p-4 space-y-4">
+                <h3 className="text-lg font-semibold border-b pb-2">Image Properties</h3>
+
+                {/* Content Type Toggle */}
+                <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">Content Type</label>
+                    <div className="flex rounded-md shadow-sm">
+                        <button
+                            onClick={() => handleUpdate({ isPlaceholder: false })}
+                            className={`flex-1 p-2 text-sm rounded-l-md ${!imageElement.isPlaceholder ? 'bg-blue-600 text-white' : 'hover:bg-gray-50'}`}
+                        >
+                            Static
+                        </button>
+                        <button
+                            onClick={() => handleUpdate({ isPlaceholder: true })}
+                            className={`flex-1 p-2 text-sm rounded-r-md border-l ${imageElement.isPlaceholder ? 'bg-blue-600 text-white' : 'hover:bg-gray-50'}`}
+                        >
+                            Placeholder
+                        </button>
+                    </div>
+                </div>
+
+                {imageElement.isPlaceholder ? (
+                    <div>
+                        <label htmlFor="placeholderKey" className="block text-sm font-medium text-gray-700">Parameter Name</label>
+                        <input
+                            type="text"
+                            id="placeholderKey"
+                            value={imageElement.placeholderKey}
+                            onChange={(e) => handleUpdate({ placeholderKey: e.target.value })}
+                            className="mt-1 block w-full rounded-md border-gray-300 shadow-sm sm:text-sm"
+                        />
+                    </div>
+                ) : (
+                    <div>
+                        <label className="block text-sm font-medium text-gray-700">Image Preview</label>
+                        <img src={imageElement.src} alt="Preview" className="mt-1 w-full rounded-md border border-gray-300" />
+                    </div>
+                )}
+            </div>
+        );
+    }
+
     return <div className="p-4">Properties for this element type are not yet implemented.</div>;
 };
 

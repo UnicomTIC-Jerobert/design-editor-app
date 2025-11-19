@@ -33,8 +33,15 @@ export interface ShapeElement extends BaseElement {
     strokeWidth: number;
 }
 
+export interface ImageElement extends BaseElement {
+    type: 'image';
+    src: string; // URL of the image
+    isPlaceholder: boolean;
+    placeholderKey: string;
+}
 
-export type CanvasElement = TextElement | ShapeElement;
+
+export type CanvasElement = TextElement | ShapeElement | ImageElement;
 
 interface EditorState {
     elements: CanvasElement[];

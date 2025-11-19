@@ -1,17 +1,28 @@
 import { useEffect, useRef } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
-import { Stage, Layer, Text, Transformer, Rect } from 'react-konva';
+import { Stage, Layer, Text, Transformer, Rect, Image as KonvaImage } from 'react-konva';
 import Konva from 'konva';
 import {
     selectElements,
     selectSelectedElementId,
     selectElement,
     updateElement,
+    type ImageElement,
 } from '../editorSlice';
+import { useImage } from '../../../hooks/useImage';
 
 
 const A4_WIDTH = 595;
 const A4_HEIGHT = 842;
+
+// Create the new wrapper component INSIDE or ABOVE CanvasArea.tsx
+const ImageComponent = ({ element }: { element: ImageElement }) => {
+    const image = useImage(element.src);
+
+    // Konva's Image component needs an actual image object, not a URL
+    // The useImage hook provides this once it's loaded
+    return <KonvaImage image={image} {...element} />;
+};
 
 const CanvasArea = () => {
     const dispatch = useDispatch();
@@ -141,6 +152,27 @@ const CanvasArea = () => {
                                         onTap={() => { if (!element.isLocked) dispatch(selectElement(element.id)) }}
                                         onDragEnd={(e) => { /* ... (same as Text) */ }}
                                         onTransformEnd={(e) => { /* ... (same as Text) */ }}
+                                    />
+                                );
+                            }
+
+                            if (element.type === 'image') {
+                                return (
+                                    <ImageComponent
+                                        key={element.id}
+                                        element={{
+                                            ...element,
+                                            id: element.id, // Ensure id is passed for transformer
+                                            draggable: !element.isLocked,
+                                            visible: element.isVisible,
+                                            onClick: (e) => {
+                                                if (!element.isLocked) dispatch(selectElement(element.id));
+                                                e.cancelBubble = true;
+                                            },
+                                            onTap: () => { if (!element.isLocked) dispatch(selectElement(element.id)) },
+                                            onDragEnd: (e) => { /* ... (same as Text/Rect) */ },
+                                            onTransformEnd: (e) => { /* ... (same as Text/Rect) */ },
+                                        }}
                                     />
                                 );
                             }

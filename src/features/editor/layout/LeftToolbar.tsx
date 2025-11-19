@@ -5,8 +5,10 @@ import TextIcon from '../../../assets/icons/TextIcon';
 import SquareIcon from '../../../assets/icons/SquareIcon';
 import { useRef, useState } from 'react';
 import { useOnClickOutside } from '../../../hooks/useOnClickOutside';
+import ImageIcon from '../../../assets/icons/ImageIcon';
+import ImageFlyout from './ImageFlyout';
 
-type ActiveFlyout = 'text' | 'shapes' | null;
+type ActiveFlyout = 'text' | 'shapes' | 'images' | null; // Add 'images'
 
 const LeftToolbar = () => {
     const dispatch = useDispatch();
@@ -77,6 +79,17 @@ const LeftToolbar = () => {
                     <SquareIcon className="w-8 h-8 text-gray-700" />
                     <span className="text-xs mt-1">Shapes</span>
                 </button>
+
+                {/* Image Button (flyout toggle) */}
+                <button
+                    onClick={() => handleToolbarClick('images')}
+                    className={`flex flex-col items-center p-2 rounded-lg transition-colors ${activeFlyout === 'images' ? 'bg-gray-200' : 'hover:bg-gray-200'
+                        }`}
+                    title="Add Image"
+                >
+                    <ImageIcon className="w-8 h-8 text-gray-700" />
+                    <span className="text-xs mt-1">Images</span>
+                </button>
             </aside>
 
             {/* Shapes Flyout Panel */}
@@ -95,6 +108,10 @@ const LeftToolbar = () => {
                     </div>
                 </div>
             )}
+
+            {/* Image Flyout Panel */}
+            {activeFlyout === 'images' && <ImageFlyout onClose={() => setActiveFlyout(null)} />}
+
         </div>
     );
 };
