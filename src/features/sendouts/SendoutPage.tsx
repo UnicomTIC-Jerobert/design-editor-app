@@ -1,6 +1,6 @@
-import React, { useEffect, useState, useMemo } from 'react';
+import { useEffect, useState, useMemo } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import {type  CanvasElement } from '../editor/editorSlice';
+import { type CanvasElement } from '../editor/editorSlice';
 import PreviewCanvas from './PreviewCanvas';
 
 // A simplified type for our template data on this page
@@ -81,41 +81,54 @@ const SendoutPage = () => {
     return (
         <div className="flex h-screen bg-gray-100">
             {/* Left Side: Data Entry */}
-            <div className="w-1/2 p-6 overflow-y-auto">
-                <Link to="/" className="text-sm font-medium text-blue-600 hover:underline mb-4 block">
-                    &larr; Back to Dashboard
-                </Link>
-                <h1 className="text-2xl font-bold mb-1">Sendout for: <span className="text-blue-700">{template.name}</span></h1>
-                <p className="text-gray-600 mb-6">Enter the data for each recipient below.</p>
-
-                <div className="space-y-4">
-                    {rows.map((row, rowIndex) => (
-                        <div
-                            key={rowIndex}
-                            onClick={() => setActiveRowIndex(rowIndex)}
-                            className={`p-4 rounded-lg cursor-pointer ${activeRowIndex === rowIndex ? 'bg-white shadow-lg ring-2 ring-blue-500' : 'bg-white shadow'}`}
-                        >
-                            <h3 className="font-semibold mb-2 text-gray-700">Recipient #{rowIndex + 1}</h3>
-                            <div className="grid grid-cols-2 gap-4">
-                                {placeholders.map(p => (
-                                    <div key={p.key}>
-                                        <label className="block text-sm font-medium text-gray-600 capitalize">{p.key.replace(/_/g, ' ')}</label>
-                                        <input
-                                            type="text"
-                                            value={row[p.key] || ''}
-                                            onChange={(e) => handleInputChange(rowIndex, p.key, e.target.value)}
-                                            className="mt-1 block w-full rounded-md border-gray-300 shadow-sm sm:text-sm"
-                                        />
-                                    </div>
-                                ))}
-                            </div>
-                        </div>
-                    ))}
+            <div className="w-1/2 p-6 flex flex-col">
+                <div className="flex-shrink-0">
+                    <Link to="/" className="text-sm font-medium text-blue-600 hover:underline mb-4 block">
+                        &larr; Back to Dashboard
+                    </Link>
+                    <h1 className="text-2xl font-bold mb-1">Sendout for: <span className="text-blue-700">{template.name}</span></h1>
+                    <p className="text-gray-600 mb-6">Enter data in the table below. Click a row to preview it.</p>
                 </div>
 
-                <button onClick={addRow} className="mt-6 bg-gray-200 px-4 py-2 text-sm font-semibold rounded-md hover:bg-gray-300">
-                    + Add Recipient
-                </button>
+                <div className="flex-1 overflow-auto">
+                    <table className="w-full text-sm text-left">
+                        <thead className="bg-gray-200 sticky top-0">
+                            <tr>
+                                <th className="p-2 w-10 text-center font-semibold">#</th>
+                                {placeholders.map(p => (
+                                    <th key={p.key} className="p-2 font-semibold capitalize">{p.key.replace(/_/g, ' ')}</th>
+                                ))}
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {rows.map((row, rowIndex) => (
+                                <tr
+                                    key={rowIndex}
+                                    onClick={() => setActiveRowIndex(rowIndex)}
+                                    className={`border-b border-gray-200 cursor-pointer ${activeRowIndex === rowIndex ? 'bg-blue-50' : 'hover:bg-gray-50'}`}
+                                >
+                                    <td className="p-2 text-center text-gray-500">{rowIndex + 1}</td>
+                                    {placeholders.map(p => (
+                                        <td key={p.key} className="p-1">
+                                            <input
+                                                type="text"
+                                                value={row[p.key] || ''}
+                                                onChange={(e) => handleInputChange(rowIndex, p.key, e.target.value)}
+                                                className="w-full p-1 border border-transparent rounded bg-transparent focus:bg-white focus:border-blue-500 focus:outline-none"
+                                            />
+                                        </td>
+                                    ))}
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
+
+                <div className="flex-shrink-0 mt-4">
+                    <button onClick={addRow} className="bg-gray-200 px-4 py-2 text-sm font-semibold rounded-md hover:bg-gray-300">
+                        + Add Row
+                    </button>
+                </div>
             </div>
 
             {/* Right Side: Live Preview */}
