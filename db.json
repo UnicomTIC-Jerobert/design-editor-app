@@ -9,15 +9,15 @@
           {
             "id": "eJ1op5_a-",
             "type": "text",
-            "x": 60,
-            "y": 60,
-            "width": 300,
-            "height": 55,
+            "x": 60.000000000000085,
+            "y": 59.999999999999915,
+            "width": 447.1354675153064,
+            "height": 81.97483571113955,
             "rotation": 0,
             "isVisible": true,
             "isLocked": false,
-            "text": "Annual Report",
-            "fontSize": 48,
+            "text": "Test Report",
+            "fontSize": 60,
             "fontFamily": "Arial",
             "fill": "#333333",
             "isPlaceholder": false,
@@ -48,13 +48,13 @@
             "height": 150,
             "rotation": 0,
             "isVisible": true,
-            "isLocked": true,
+            "isLocked": false,
             "fill": "#e0e0e0",
             "stroke": "#aaaaaa",
             "strokeWidth": 2
           }
         ],
-        "selectedElementId": null
+        "selectedElementId": "eJ1op5_a-"
       }
     }
   ]

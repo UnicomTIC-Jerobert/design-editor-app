@@ -1,15 +1,20 @@
+import { Link, useParams } from 'react-router-dom';
 import AutoSaveManager from '../AutoSaveManager';
 
 const TopHeader = () => {
-  // For now, we'll hardcode a document ID.
-  // Later, this would come from the URL (e.g., /editor/123)
-  const documentId = "annual-report-template";
-  
+  const { templateId } = useParams<{ templateId: string }>();
+
   return (
     <header className="h-16 bg-white border-b border-gray-300 flex items-center justify-between px-4 text-gray-800">
-      <div>Top Header</div>
-      <AutoSaveManager documentId={documentId} />
+      <Link to="/" className="text-sm font-medium hover:text-blue-600">
+        &larr; Back to Dashboard
+      </Link>
+      <div className="flex-1 text-center">
+        {/* We could show the design name here later */}
+      </div>
+      {templateId && <AutoSaveManager documentId={templateId} />}
     </header>
   );
 };
+
 export default TopHeader;

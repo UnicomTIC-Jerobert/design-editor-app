@@ -43,7 +43,7 @@ export interface ImageElement extends BaseElement {
 
 export type CanvasElement = TextElement | ShapeElement | ImageElement;
 
-interface EditorState {
+export interface EditorState {
     elements: CanvasElement[];
     selectedElementId: string | null;
 }
@@ -104,6 +104,11 @@ const editorSlice = createSlice({
             const [removed] = state.elements.splice(dragIndex, 1);
             state.elements.splice(hoverIndex, 0, removed);
         },
+        setEditorState: (state, action: PayloadAction<EditorState>) => {
+            // This will replace the entire current state with the one from the server
+            state.elements = action.payload.elements;
+            state.selectedElementId = action.payload.selectedElementId;
+        },
     },
 });
 
@@ -113,7 +118,8 @@ export const {
     updateElement,
     toggleElementVisibility,
     toggleElementLock,
-    reorderElements
+    reorderElements,
+    setEditorState
 } = editorSlice.actions;
 
 // Selector to get all elements from the state
