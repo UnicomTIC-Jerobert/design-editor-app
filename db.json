@@ -52,9 +52,26 @@
             "fill": "#e0e0e0",
             "stroke": "#aaaaaa",
             "strokeWidth": 2
+          },
+          {
+            "id": "_RfZCXlAYNESFXJysnC6T",
+            "isVisible": true,
+            "isLocked": false,
+            "type": "text",
+            "text": "Heading !!!",
+            "x": 350,
+            "y": 250,
+            "width": 250,
+            "height": 70,
+            "rotation": 0,
+            "fontSize": 48,
+            "fontFamily": "Arial",
+            "fill": "#961b1bff",
+            "isPlaceholder": true,
+            "placeholderKey": "recepient_dob"
           }
         ],
-        "selectedElementId": "eJ1op5_a-"
+        "selectedElementId": null
       }
     }
   ]
