@@ -1,0 +1,61 @@
+{
+  "templates": [
+    {
+      "id": "annual-report-template",
+      "name": "Annual Report Concept",
+      "thumbnailUrl": "/thumbnails/annual-report.png",
+      "editorState": {
+        "elements": [
+          {
+            "id": "eJ1op5_a-",
+            "type": "text",
+            "x": 60,
+            "y": 60,
+            "width": 300,
+            "height": 55,
+            "rotation": 0,
+            "isVisible": true,
+            "isLocked": false,
+            "text": "Annual Report",
+            "fontSize": 48,
+            "fontFamily": "Arial",
+            "fill": "#333333",
+            "isPlaceholder": false,
+            "placeholderKey": "title"
+          },
+          {
+            "id": "fgH2pL-b_",
+            "type": "text",
+            "x": 60,
+            "y": 150,
+            "rotation": 0,
+            "isVisible": true,
+            "isLocked": false,
+            "text": "Default Name",
+            "fontSize": 24,
+            "fontFamily": "Arial",
+            "fill": "#555555",
+            "isPlaceholder": true,
+            "placeholderKey": "recipient_name"
+          },
+          {
+            "id": "kL9rT_8cM",
+            "type": "shape",
+            "shapeType": "rect",
+            "x": 350,
+            "y": 200,
+            "width": 150,
+            "height": 150,
+            "rotation": 0,
+            "isVisible": true,
+            "isLocked": true,
+            "fill": "#e0e0e0",
+            "stroke": "#aaaaaa",
+            "strokeWidth": 2
+          }
+        ],
+        "selectedElementId": null
+      }
+    }
+  ]
+}
