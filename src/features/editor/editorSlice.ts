@@ -109,6 +109,10 @@ const editorSlice = createSlice({
             state.elements = action.payload.elements;
             state.selectedElementId = action.payload.selectedElementId;
         },
+        clearEditorState: (state) => {
+            state.elements = [];
+            state.selectedElementId = null;
+        }
     },
 });
 
@@ -119,7 +123,8 @@ export const {
     toggleElementVisibility,
     toggleElementLock,
     reorderElements,
-    setEditorState
+    setEditorState,
+    clearEditorState
 } = editorSlice.actions;
 
 // Selector to get all elements from the state

@@ -64,7 +64,16 @@ const DashboardPage = () => {
                         </div>
                     </div>
                 ))}
-                {/* We can add a "Create New" button here later */}
+
+                <Link
+                    to="/editor/new"
+                    className="bg-white rounded-lg shadow-md group transition-shadow hover:shadow-xl flex items-center justify-center border-2 border-dashed border-gray-300 hover:border-blue-500"
+                >
+                    <div className="text-center text-gray-500 group-hover:text-blue-600">
+                        <span className="text-4xl">+</span>
+                        <p className="font-semibold mt-2">Create New Design</p>
+                    </div>
+                </Link>
             </div>
         </div>
     );

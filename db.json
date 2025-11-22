@@ -71,7 +71,153 @@
             "placeholderKey": "recepient_dob"
           }
         ],
+        "selectedElementId": "_RfZCXlAYNESFXJysnC6T"
+      }
+    },
+    {
+      "id": "f2f2",
+      "name": "Untitled Design",
+      "thumbnailUrl": "/thumbnails/placeholder.png",
+      "editorState": {
+        "elements": [
+          {
+            "id": "3yf-YAgP0PpvvKd8sQOxj",
+            "isVisible": true,
+            "isLocked": false,
+            "type": "text",
+            "text": "testing",
+            "x": 114,
+            "y": 325,
+            "width": 250,
+            "height": 70,
+            "rotation": 0,
+            "fontSize": 48,
+            "fontFamily": "Arial",
+            "fill": "#961b1bff"
+          },
+          {
+            "id": "4rEKjDHr8OaggR0zDSMtq",
+            "isVisible": true,
+            "isLocked": false,
+            "type": "text",
+            "text": "Heading !!!",
+            "x": 350,
+            "y": 250,
+            "width": 250,
+            "height": 70,
+            "rotation": 0,
+            "fontSize": 48,
+            "fontFamily": "Arial",
+            "fill": "#961b1bff"
+          },
+          {
+            "id": "SHw6dT33F8qvFy1rB5P7X",
+            "isVisible": true,
+            "isLocked": false,
+            "type": "text",
+            "text": "Heading !!!",
+            "x": 350,
+            "y": 250,
+            "width": 250,
+            "height": 70,
+            "rotation": 0,
+            "fontSize": 48,
+            "fontFamily": "Arial",
+            "fill": "#961b1bff"
+          },
+          {
+            "id": "1A4jT8nFmxLe1le8GFU2g",
+            "isVisible": true,
+            "isLocked": false,
+            "type": "text",
+            "text": "Heading !!!",
+            "x": 350,
+            "y": 250,
+            "width": 250,
+            "height": 70,
+            "rotation": 0,
+            "fontSize": 48,
+            "fontFamily": "Arial",
+            "fill": "#961b1bff",
+            "isPlaceholder": true,
+            "placeholderKey": "first_name"
+          }
+        ],
         "selectedElementId": null
+      }
+    },
+    {
+      "id": "d2b2",
+      "name": "Untitled Design",
+      "thumbnailUrl": "/thumbnails/placeholder.png",
+      "editorState": {
+        "elements": [
+          {
+            "id": "eJ1op5_a-",
+            "type": "text",
+            "x": 60.000000000000085,
+            "y": 59.999999999999915,
+            "width": 447.1354675153064,
+            "height": 81.97483571113955,
+            "rotation": 0,
+            "isVisible": true,
+            "isLocked": false,
+            "text": "Test Report",
+            "fontSize": 60,
+            "fontFamily": "Arial",
+            "fill": "#333333",
+            "isPlaceholder": false,
+            "placeholderKey": "title"
+          },
+          {
+            "id": "fgH2pL-b_",
+            "type": "text",
+            "x": 60,
+            "y": 150,
+            "rotation": 0,
+            "isVisible": true,
+            "isLocked": false,
+            "text": "Default Name",
+            "fontSize": 24,
+            "fontFamily": "Arial",
+            "fill": "#555555",
+            "isPlaceholder": true,
+            "placeholderKey": "recipient_name"
+          },
+          {
+            "id": "kL9rT_8cM",
+            "type": "shape",
+            "shapeType": "rect",
+            "x": 350,
+            "y": 200,
+            "width": 150,
+            "height": 150,
+            "rotation": 0,
+            "isVisible": true,
+            "isLocked": false,
+            "fill": "#e0e0e0",
+            "stroke": "#aaaaaa",
+            "strokeWidth": 2
+          },
+          {
+            "id": "_RfZCXlAYNESFXJysnC6T",
+            "isVisible": true,
+            "isLocked": false,
+            "type": "text",
+            "text": "Heading !!!",
+            "x": 350,
+            "y": 250,
+            "width": 250,
+            "height": 70,
+            "rotation": 0,
+            "fontSize": 48,
+            "fontFamily": "Arial",
+            "fill": "#961b1bff",
+            "isPlaceholder": true,
+            "placeholderKey": "recepient_dob"
+          }
+        ],
+        "selectedElementId": "_RfZCXlAYNESFXJysnC6T"
       }
     }
   ]
